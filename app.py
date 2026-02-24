@@ -8,21 +8,35 @@ def index():
     if(request.method == "POST"):
         a = int(request.form["a"])
         b = int(request.form["b"])
-        answer = gcd(a,b)
-        return render_template("index.html", answer = answer)
+        s, t = gcd(a,b)
+        if(a > b):
+            temp = a
+            a = b
+            b = temp
+        answer = a*s.pop() + b*t.pop()
+        return render_template("index.html", answer = f"The greatest common denominator is {answer}")
     else:
         return render_template("index.html", answer = answer)
 
-def extended_gcd(a,b):
-    if(a < b):
+def gcd(a,b):
+    q = []
+    s = [1, 0]
+    t = [0, 1]
+    if(a > b):
         temp = a
         a = b
         b = temp
+    i = 2
     while(a%b != 0):
-        pass
-
-
-
+        q.append(a//b)
+        temp = a
+        a = b
+        b = temp % b
+    q.append((a//b))
+    for i in range(2,len(q)+1):
+        s.append(s[i-2] - q[i-2]*s[i-1])
+        t.append(t[i-2] - q[i-2]*t[i-1])
+    return s, t
 
 if __name__ == "__main__":
     app.run(debug=True)
