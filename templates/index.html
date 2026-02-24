@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Euclidean Algorithm</title>
+</head>
+<body>
+    <form method="POST">
+        <input name="a">
+        <input name="b">
+        <br><br>
+        <button type="submit">Submit</button>
+    </form>
+    <p id="answer">
+        {% if answer != "" %}
+            {{answer}}
+        {% else %}
+            nothing
+        {% endif %}
+    </p>
+</body>
+</html>
